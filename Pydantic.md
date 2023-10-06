@@ -3,6 +3,7 @@ install : pip3 install pydantic
 1. Creating Base Model 
 ```python
 from pydantic import BaseModel
+from typing import Optional
 
 
 class User(BaseModel):
@@ -10,6 +11,7 @@ class User(BaseModel):
   username: str
   email: str 
   status: str = 'active' # default value
+  address: Optional[str] # Optional value
 ```
 2. Enum 
 ```python
