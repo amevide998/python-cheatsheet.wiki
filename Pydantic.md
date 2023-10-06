@@ -33,5 +33,22 @@ user = User(
     age=25,
     role=Role.BASIC
 )
+```
 
+3. Validator 
+```python
+from pydantic import BaseModel, field_validator
+from enum import Enum
+
+class User(BaseModel):
+    name: str
+    age: int
+
+    @field_validator("age")
+    def validate_age(cls, age):
+        if age < 18:
+            raise ValueError("age must be 18 or above")
+        return age
+
+# instance will raise error if age is under 18
 ```
